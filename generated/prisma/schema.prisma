@@ -62,8 +62,8 @@ model Product {
   reviewCount   Int      @default(0)
   isFeatured    Boolean  @default(false)
   isTrending    Boolean  @default(false)
-  storeId       String
-  store         Store    @relation(fields: [storeId], references: [id])
+  storeId       String?
+  store         Store?   @relation(fields: [storeId], references: [id])
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   orders        Order[]

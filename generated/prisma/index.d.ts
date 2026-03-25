@@ -3773,7 +3773,7 @@ export namespace Prisma {
     reviewCount: number
     isFeatured: boolean
     isTrending: boolean
-    storeId: string
+    storeId: string | null
     createdAt: Date
     updatedAt: Date
     _count: ProductCountAggregateOutputType | null
@@ -3819,7 +3819,7 @@ export namespace Prisma {
     storeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
     orders?: boolean | Product$ordersArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
@@ -3846,7 +3846,7 @@ export namespace Prisma {
     storeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3871,7 +3871,7 @@ export namespace Prisma {
     storeId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectScalar = {
@@ -3900,21 +3900,21 @@ export namespace Prisma {
 
   export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "description" | "price" | "discountPrice" | "brand" | "category" | "subcategory" | "colors" | "sizes" | "images" | "tags" | "stock" | "rating" | "reviewCount" | "isFeatured" | "isTrending" | "storeId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
     orders?: boolean | Product$ordersArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
   }
   export type ProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    store?: boolean | StoreDefaultArgs<ExtArgs>
+    store?: boolean | Product$storeArgs<ExtArgs>
   }
 
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Product"
     objects: {
-      store: Prisma.$StorePayload<ExtArgs>
+      store: Prisma.$StorePayload<ExtArgs> | null
       orders: Prisma.$OrderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -3936,7 +3936,7 @@ export namespace Prisma {
       reviewCount: number
       isFeatured: boolean
       isTrending: boolean
-      storeId: string
+      storeId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["product"]>
@@ -4333,7 +4333,7 @@ export namespace Prisma {
    */
   export interface Prisma__ProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    store<T extends StoreDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StoreDefaultArgs<ExtArgs>>): Prisma__StoreClient<$Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    store<T extends Product$storeArgs<ExtArgs> = {}>(args?: Subset<T, Product$storeArgs<ExtArgs>>): Prisma__StoreClient<$Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     orders<T extends Product$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Product$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4783,6 +4783,25 @@ export namespace Prisma {
      * Limit how many Products to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Product.store
+   */
+  export type Product$storeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Store
+     */
+    select?: StoreSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Store
+     */
+    omit?: StoreOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StoreInclude<ExtArgs> | null
+    where?: StoreWhereInput
   }
 
   /**
@@ -6386,10 +6405,10 @@ export namespace Prisma {
     reviewCount?: IntFilter<"Product"> | number
     isFeatured?: BoolFilter<"Product"> | boolean
     isTrending?: BoolFilter<"Product"> | boolean
-    storeId?: StringFilter<"Product"> | string
+    storeId?: StringNullableFilter<"Product"> | string | null
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
-    store?: XOR<StoreScalarRelationFilter, StoreWhereInput>
+    store?: XOR<StoreNullableScalarRelationFilter, StoreWhereInput> | null
     orders?: OrderListRelationFilter
   }
 
@@ -6412,7 +6431,7 @@ export namespace Prisma {
     reviewCount?: SortOrder
     isFeatured?: SortOrder
     isTrending?: SortOrder
-    storeId?: SortOrder
+    storeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     store?: StoreOrderByWithRelationInput
@@ -6441,10 +6460,10 @@ export namespace Prisma {
     reviewCount?: IntFilter<"Product"> | number
     isFeatured?: BoolFilter<"Product"> | boolean
     isTrending?: BoolFilter<"Product"> | boolean
-    storeId?: StringFilter<"Product"> | string
+    storeId?: StringNullableFilter<"Product"> | string | null
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
-    store?: XOR<StoreScalarRelationFilter, StoreWhereInput>
+    store?: XOR<StoreNullableScalarRelationFilter, StoreWhereInput> | null
     orders?: OrderListRelationFilter
   }, "id" | "slug">
 
@@ -6467,7 +6486,7 @@ export namespace Prisma {
     reviewCount?: SortOrder
     isFeatured?: SortOrder
     isTrending?: SortOrder
-    storeId?: SortOrder
+    storeId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductCountOrderByAggregateInput
@@ -6499,7 +6518,7 @@ export namespace Prisma {
     reviewCount?: IntWithAggregatesFilter<"Product"> | number
     isFeatured?: BoolWithAggregatesFilter<"Product"> | boolean
     isTrending?: BoolWithAggregatesFilter<"Product"> | boolean
-    storeId?: StringWithAggregatesFilter<"Product"> | string
+    storeId?: StringNullableWithAggregatesFilter<"Product"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
   }
@@ -6745,7 +6764,7 @@ export namespace Prisma {
     isTrending?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    store: StoreCreateNestedOneWithoutProductsInput
+    store?: StoreCreateNestedOneWithoutProductsInput
     orders?: OrderCreateNestedManyWithoutProductInput
   }
 
@@ -6768,7 +6787,7 @@ export namespace Prisma {
     reviewCount?: number
     isFeatured?: boolean
     isTrending?: boolean
-    storeId: string
+    storeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderUncheckedCreateNestedManyWithoutProductInput
@@ -6795,7 +6814,7 @@ export namespace Prisma {
     isTrending?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    store?: StoreUpdateOneRequiredWithoutProductsNestedInput
+    store?: StoreUpdateOneWithoutProductsNestedInput
     orders?: OrderUpdateManyWithoutProductNestedInput
   }
 
@@ -6818,7 +6837,7 @@ export namespace Prisma {
     reviewCount?: IntFieldUpdateOperationsInput | number
     isFeatured?: BoolFieldUpdateOperationsInput | boolean
     isTrending?: BoolFieldUpdateOperationsInput | boolean
-    storeId?: StringFieldUpdateOperationsInput | string
+    storeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUncheckedUpdateManyWithoutProductNestedInput
@@ -6843,7 +6862,7 @@ export namespace Prisma {
     reviewCount?: number
     isFeatured?: boolean
     isTrending?: boolean
-    storeId: string
+    storeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6890,7 +6909,7 @@ export namespace Prisma {
     reviewCount?: IntFieldUpdateOperationsInput | number
     isFeatured?: BoolFieldUpdateOperationsInput | boolean
     isTrending?: BoolFieldUpdateOperationsInput | boolean
-    storeId?: StringFieldUpdateOperationsInput | string
+    storeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7227,11 +7246,6 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
-  export type StoreScalarRelationFilter = {
-    is?: StoreWhereInput
-    isNot?: StoreWhereInput
-  }
-
   export type ProductCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -7378,6 +7392,11 @@ export namespace Prisma {
   export type ProductScalarRelationFilter = {
     is?: ProductWhereInput
     isNot?: ProductWhereInput
+  }
+
+  export type StoreScalarRelationFilter = {
+    is?: StoreWhereInput
+    isNot?: StoreWhereInput
   }
 
   export type UserNullableScalarRelationFilter = {
@@ -7719,10 +7738,12 @@ export namespace Prisma {
     set?: boolean
   }
 
-  export type StoreUpdateOneRequiredWithoutProductsNestedInput = {
+  export type StoreUpdateOneWithoutProductsNestedInput = {
     create?: XOR<StoreCreateWithoutProductsInput, StoreUncheckedCreateWithoutProductsInput>
     connectOrCreate?: StoreCreateOrConnectWithoutProductsInput
     upsert?: StoreUpsertWithoutProductsInput
+    disconnect?: StoreWhereInput | boolean
+    delete?: StoreWhereInput | boolean
     connect?: StoreWhereUniqueInput
     update?: XOR<XOR<StoreUpdateToOneWithWhereWithoutProductsInput, StoreUpdateWithoutProductsInput>, StoreUncheckedUpdateWithoutProductsInput>
   }
@@ -8334,7 +8355,7 @@ export namespace Prisma {
     reviewCount?: IntFilter<"Product"> | number
     isFeatured?: BoolFilter<"Product"> | boolean
     isTrending?: BoolFilter<"Product"> | boolean
-    storeId?: StringFilter<"Product"> | string
+    storeId?: StringNullableFilter<"Product"> | string | null
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
   }
@@ -8480,7 +8501,7 @@ export namespace Prisma {
     isTrending?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    store: StoreCreateNestedOneWithoutProductsInput
+    store?: StoreCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutOrdersInput = {
@@ -8502,7 +8523,7 @@ export namespace Prisma {
     reviewCount?: number
     isFeatured?: boolean
     isTrending?: boolean
-    storeId: string
+    storeId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -8590,7 +8611,7 @@ export namespace Prisma {
     isTrending?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    store?: StoreUpdateOneRequiredWithoutProductsNestedInput
+    store?: StoreUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutOrdersInput = {
@@ -8612,7 +8633,7 @@ export namespace Prisma {
     reviewCount?: IntFieldUpdateOperationsInput | number
     isFeatured?: BoolFieldUpdateOperationsInput | boolean
     isTrending?: BoolFieldUpdateOperationsInput | boolean
-    storeId?: StringFieldUpdateOperationsInput | string
+    storeId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
